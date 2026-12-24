@@ -4,7 +4,7 @@
    die der GitHub-Workflow regelmäßig aktualisiert. */
 
 const SPEICHER = "ticketalarm-einstellungen";
-const PUSH_SPEICHER = "ticketalarm-push"; // {id, code, thema, einstellungen}, nur auf diesem Gerät
+const PUSH_SPEICHER = "ticketalarm-push"; // {id, thema, einstellungen}, nur auf diesem Gerät
 const LAEUFT_ANZEIGE = 60 * 60 * 1000; // nach dem Start noch 1 Stunde "Der Verkauf läuft" zeigen
 const VERALTET = 24 * 60 * 60 * 1000;
 const PHASEN = {
@@ -253,7 +253,6 @@ function fuellePush() {
   f.von.value = e?.ruhezeiten.von ?? "23:00";
   f.bis.value = e?.ruhezeiten.bis ?? "07:00";
   f.thema.value = push?.thema ?? `h96-${zufall(10)}`;
-  f.code.value = push?.code ?? "";
 }
 
 function pushMeldung(text) {
@@ -296,7 +295,6 @@ pushFormular.addEventListener("submit", (ereignis) => {
   const f = pushFormular.elements;
   const profil = {
     id: push?.id ?? zufall(16),
-    code: f.code.value.trim(),
     thema: f.thema.value.trim(),
     einstellungen: {
       heimspiele: einstellungen.heimspiele,
@@ -324,7 +322,7 @@ pushFormular.addEventListener("submit", (ereignis) => {
 });
 
 $("abmelden").addEventListener("click", () => mitKnopfsperre(async () => {
-  await frageDienst("DELETE", { id: push.id, code: push.code });
+  await frageDienst("DELETE", { id: push.id });
   push = null;
   speichere(PUSH_SPEICHER, null);
   zeigePush();

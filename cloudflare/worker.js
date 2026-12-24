@@ -1,16 +1,17 @@
 /* Zwischendienst für den Ticketalarm (Cloudflare Worker, kostenloser Tarif).
 
    Er speichert pro Person ein Profil: ntfy-Thema und Push-Einstellungen.
-   - Die Webseite legt Profile an, ändert und löscht sie (nur mit Einladungscode).
+   - Die Webseite legt Profile an, ändert und löscht sie. Anmelden darf sich jeder.
+     Ändern und löschen kann ein Profil nur das Gerät, das die geheime Kennung hat.
    - Das Skript bei GitHub holt alle Profile ab (nur mit Abrufschlüssel).
 
    Im Cloudflare-Dashboard einzustellen:
      PROFILE            KV-Namespace (Binding)
-     EINLADUNGSCODE     Secret, den Code bekommen deine Freunde
      ABRUF_SCHLUESSEL   Secret, derselbe Wert wie das Secret bei GitHub */
 
 const SEITE = "https://ninjagoog20-tech.github.io"; // nur diese Webseite darf den Dienst nutzen
 const MAX_PROFILE = 50;
+const MAX_NEU_PRO_TAG = 5; // neue Geräte pro Internetanschluss, gegen massenhafte Anmeldungen
 const MAX_BYTES = 5000;
 
 const PHASEN = ["mitglieder", "heimspielbesucher", "freier_verkauf"];
@@ -41,21 +42,29 @@ export default {
         const text = await anfrage.text();
         if (text.length > MAX_BYTES) return antwort(413, { fehler: "Anfrage zu groß" });
         const daten = JSON.parse(text);
-        if (!(await gleich(daten?.code, env.EINLADUNGSCODE))) {
-          return antwort(401, { fehler: "Der Einladungscode stimmt nicht." });
-        }
-        if (!/^[0-9a-f]{32}$/.test(daten.id)) return antwort(400, { fehler: "Ungültige Kennung" });
+        if (!/^[0-9a-f]{32}$/.test(daten?.id)) return antwort(400, { fehler: "Ungültige Kennung" });
         const name = "p:" + (await hash(daten.id)); // die Kennung selbst wird nicht gespeichert
 
         if (anfrage.method === "DELETE") {
           await env.PROFILE.delete(name);
           return antwort(200, { ok: true });
         }
-        const profil = pruefe(daten);
-        if (!(await env.PROFILE.get(name)) && (await env.PROFILE.list({ prefix: "p:" })).keys.length >= MAX_PROFILE) {
-          return antwort(409, { fehler: "Es sind schon zu viele Geräte angemeldet." });
+        const neu = JSON.stringify(pruefe(daten));
+        const alt = await env.PROFILE.get(name);
+        if (alt === null) {
+          if ((await env.PROFILE.list({ prefix: "p:" })).keys.length >= MAX_PROFILE) {
+            return antwort(409, { fehler: "Es sind schon zu viele Geräte angemeldet." });
+          }
+          // Zähler pro Anschluss und Tag. Die Adresse wird nur als Hash und nur 24 Stunden gespeichert.
+          const anschluss = anfrage.headers.get("CF-Connecting-IP") || "unbekannt";
+          const zaehler = "z:" + (await hash(`${env.ABRUF_SCHLUESSEL}|${anschluss}|${new Date().toISOString().slice(0, 10)}`));
+          const anzahl = Number(await env.PROFILE.get(zaehler)) || 0;
+          if (anzahl >= MAX_NEU_PRO_TAG) {
+            return antwort(429, { fehler: "Heute wurden hier schon zu viele Geräte angemeldet. Versuche es morgen wieder." });
+          }
+          await env.PROFILE.put(zaehler, String(anzahl + 1), { expirationTtl: 86400 });
         }
-        await env.PROFILE.put(name, JSON.stringify(profil));
+        if (neu !== alt) await env.PROFILE.put(name, neu);
         return antwort(200, { ok: true });
       }
       return antwort(404, { fehler: "Nicht gefunden" });

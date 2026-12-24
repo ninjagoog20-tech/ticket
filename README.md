@@ -105,9 +105,7 @@ Damit können du und deine Freunde Push-Nachrichten direkt auf der Webseite eins
 3. Dienst anlegen: **Workers & Pages**, **Create application**, **Start with Hello World!**, Name `ticketalarm`, **Deploy**.
 4. **Edit code** anklicken, den vorhandenen Code löschen, den Inhalt von `cloudflare/worker.js` einfügen, **Deploy**.
 5. Im Dienst unter **Bindings**: **Add binding**, **KV namespace**, Variable name `PROFILE`, Namespace `ticketalarm-profile`.
-6. Im Dienst unter **Settings**, **Variables and Secrets**, zwei Einträge vom Typ **Secret** anlegen:
-   - `EINLADUNGSCODE`: ein Code mit mindestens 12 Zeichen, den du deinen Freunden gibst
-   - `ABRUF_SCHLUESSEL`: eine lange zufällige Zeichenfolge, die nur du kennst
+6. Im Dienst unter **Settings**, **Variables and Secrets**, einen Eintrag vom Typ **Secret** anlegen: `ABRUF_SCHLUESSEL`, eine lange zufällige Zeichenfolge, die nur du kennst.
 7. Kopiere die Adresse des Dienstes, sie endet auf `.workers.dev`.
 
 **Bei GitHub**
@@ -117,7 +115,9 @@ Damit können du und deine Freunde Push-Nachrichten direkt auf der Webseite eins
 
 Die Webseite ist im Dienst fest eingetragen (`SEITE` in `cloudflare/worker.js`). Ändert sich deine Adresse, passe sie dort an.
 
-**Was gespeichert wird:** Thema und Einstellungen liegen bei Cloudflare. Im öffentlichen Repository steht pro Gerät nur ein Hashwert und welche Termine gemeldet wurden. Einzelne Geräte kannst du bei Cloudflare unter **Workers KV** löschen. Änderst du den Einladungscode, bleiben angemeldete Geräte aktiv, brauchen zum Ändern aber den neuen Code.
+**Was gespeichert wird:** Thema und Einstellungen liegen bei Cloudflare. Im öffentlichen Repository steht pro Gerät nur ein Hashwert und welche Termine gemeldet wurden. Einzelne Geräte kannst du bei Cloudflare unter **Workers KV** löschen.
+
+**Wer sich anmelden kann:** jeder, der die Webseite kennt. Es gibt höchstens 50 Geräte und höchstens 5 neue pro Internetanschluss und Tag. Fremde Einstellungen kann niemand sehen oder ändern.
 
 ## Welche Nachrichten kommen?
 
