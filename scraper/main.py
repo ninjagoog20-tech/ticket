@@ -7,6 +7,7 @@ Aufruf:
 """
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -19,7 +20,7 @@ import yaml
 
 from benachrichtigung import Ntfy, erinnere, melde_neue, melde_unklare, passt, ruhe_ende
 from parser import BERLIN, lies_artikel, schaetze_starts, verkaufsstarts
-from quellen import VORVERKAUF, Webseite, finde_ticketartikel, hole_spielplan
+from quellen import USER_AGENT, VORVERKAUF, Webseite, finde_ticketartikel, hole_spielplan
 
 log = logging.getLogger("ticketalarm")
 ORDNER = Path(__file__).resolve().parent.parent
@@ -75,7 +76,11 @@ def uhrzeit(wert, name):
 
 
 def lade_config(pfad=CONFIG):
-    roh = yaml.safe_load(pfad.read_text(encoding="utf-8")) or {}
+    return pruefe_einstellungen(yaml.safe_load(pfad.read_text(encoding="utf-8")) or {})
+
+
+def pruefe_einstellungen(roh):
+    """Ergänzt fehlende Werte und prüft alle. Gilt für config.yml und für Profile der Webseite."""
     phasen, wettbewerbe = roh.get("phasen") or {}, roh.get("wettbewerbe") or {}
     gegner, ruhe = roh.get("gegner") or {}, roh.get("ruhezeiten") or {}
     modus = str(gegner.get("modus", "alle")).lower()
@@ -86,6 +91,9 @@ def lade_config(pfad=CONFIG):
     if not isinstance(vorwarnzeiten, list) or not all(type(v) is int and v > 0 for v in vorwarnzeiten):
         raise ValueError("'vorwarnzeiten' muss eine Liste ganzer Zahlen sein, z. B. [1440, 60, 15]")
     schaetzung = roh.get("schaetzung") or {}
+    dienst = str(roh.get("dienst_adresse") or "").strip().rstrip("/")
+    if dienst and not dienst.startswith("https://"):
+        raise ValueError("'dienst_adresse' muss mit https:// beginnen")
     return {
         "heimspiele": schalter(roh.get("heimspiele", True), "heimspiele"),
         "auswaertsspiele": schalter(roh.get("auswaertsspiele", True), "auswaertsspiele"),
@@ -107,7 +115,63 @@ def lade_config(pfad=CONFIG):
             "tage_auswaerts": int(schaetzung.get("tage_auswaerts", 21)),
             "tage_voraus": int(schaetzung.get("tage_voraus", 60)),
         },
+        "dienst_adresse": dienst,
     }
+
+
+# ---------- Empfänger ----------
+
+def hole_profile(adresse, schluessel):
+    """Lädt die auf der Webseite gespeicherten Profile. None, wenn der Dienst nicht antwortet."""
+    try:
+        antwort = requests.get(
+            adresse + "/profile", timeout=20,
+            headers={"Authorization": f"Bearer {schluessel}", "User-Agent": USER_AGENT},
+        )
+        antwort.raise_for_status()
+        profile = antwort.json()
+        return profile if isinstance(profile, list) else None
+    except (requests.RequestException, ValueError) as fehler:
+        log.error("Profile der Webseite nicht ladbar (%s). Nächster Versuch beim nächsten Lauf.",
+                  type(fehler).__name__)
+        return None
+
+
+def baue_empfaenger(cfg, state, ntfy, profile, ntfy_fabrik):
+    """Liste aus (Einstellungen, Gedächtnis, ntfy, per_webseite) für dich und alle Profile der Webseite.
+
+    state.json ist öffentlich. Darum steht dort nur ein Hashwert, nie ein Thema.
+    """
+    gedaechtnis = state.setdefault("profile", {})
+    empfaenger, aktuell, eigenes = [], set(), False
+    if profile is not None:
+        state.pop("eigene_einstellungen", None)
+    elif cfg["dienst_adresse"] and state.get("eigene_einstellungen"):
+        # Dienst gerade nicht erreichbar: zuletzt bekannte Einstellungen deines Geräts weiter nutzen.
+        cfg = pruefe_einstellungen(state["eigene_einstellungen"])
+    for p in profile or []:
+        try:
+            einstellungen = pruefe_einstellungen(p["einstellungen"])
+            thema = p["thema"]
+            # Neues Thema = neuer Empfänger: Dort ist noch nichts angekommen.
+            name = hashlib.sha256(f"{p['kennung']}|{thema}".encode()).hexdigest()[:16]
+        except (KeyError, TypeError, ValueError, AttributeError) as fehler:
+            log.error("Ein Profil ist ungültig und wird übersprungen (%s).", type(fehler).__name__)
+            continue
+        aktuell.add(name)
+        if ntfy and thema == ntfy.thema:
+            # Dein eigenes Gerät: Die Webseite ersetzt config.yml, sonst käme alles doppelt.
+            cfg, state["eigene_einstellungen"], eigenes = einstellungen, p["einstellungen"], True
+        else:
+            speicher = gedaechtnis.setdefault(name, {"gemeldet": {}, "erinnerungen": {}})
+            empfaenger.append((einstellungen, speicher, ntfy_fabrik(thema), True))
+    if ntfy:
+        empfaenger.append((cfg, state, ntfy, eigenes))
+    if profile is not None:  # nur aufräumen, wenn die Liste wirklich geladen wurde
+        state["profile"] = {k: v for k, v in gedaechtnis.items() if k in aktuell}
+        if not eigenes:
+            state.pop("begruesst", None)
+    return empfaenger
 
 
 # ---------- Abruf ----------
@@ -160,11 +224,8 @@ def aktualisiere_artikel(state, web, jetzt):
             termine = alt["termine"]
         log.info("Artikel gelesen: %s -> %d Termine", inhalt["titel"], len(termine))
         datum = inhalt["veroeffentlicht"] or jetzt.date()
-        hinweis = alt.get("hinweis")
         if not termine:
             log.warning("Kein Verkaufsstart erkannt, bitte selbst ansehen: %s", url)
-            if not hinweis and jetzt.date() - datum <= timedelta(days=3):
-                hinweis = "offen"  # wird als Push gemeldet, damit kein Verkauf untergeht
         artikel[url] = {
             "titel": inhalt["titel"],
             "titel_in_liste": titel or alt.get("titel_in_liste", ""),
@@ -172,7 +233,6 @@ def aktualisiere_artikel(state, web, jetzt):
             "gefunden": alt.get("gefunden", jetzt.isoformat()),
             "geprueft": jetzt.isoformat(),
             "termine": termine,
-            "hinweis": hinweis,
         }
     return erfolge > 0
 
@@ -212,18 +272,31 @@ def baue_termine(state, cfg, jetzt):
 
 def raeume_auf(state, jetzt):
     """Entfernt alte Einträge, damit state.json klein bleibt."""
-    alt = (jetzt - timedelta(days=30)).isoformat()
-    state["erinnerungen"] = {k: v for k, v in state["erinnerungen"].items()
-                             if datetime.fromisoformat(v["um"]) > datetime.fromisoformat(alt)}
-    state["gemeldet"] = {k: v for k, v in state["gemeldet"].items()
-                         if datetime.fromisoformat(v) > datetime.fromisoformat(alt)}
+    alt = jetzt - timedelta(days=30)
+    for speicher in (state, *state.get("profile", {}).values()):
+        speicher["erinnerungen"] = {k: v for k, v in speicher["erinnerungen"].items()
+                                    if datetime.fromisoformat(v["um"]) > alt}
+        speicher["gemeldet"] = {k: v for k, v in speicher["gemeldet"].items() if datetime.fromisoformat(v) > alt}
     grenze = (jetzt.date() - timedelta(days=200)).isoformat()
     state["artikel"] = {u: a for u, a in state["artikel"].items() if a["veroeffentlicht"] > grenze}
 
 
 # ---------- Ablauf ----------
 
-def lauf(cfg, state, ntfy, jetzt, sofort=False, web_fabrik=Webseite):
+def benachrichtige(cfg, speicher, ntfy, per_webseite, termine, artikel, jetzt):
+    """Schickt einem Empfänger alles, was nach seinen Einstellungen fällig ist."""
+    aktiv = [t for t in termine if passt(t, cfg) and datetime.fromisoformat(t["start"]) > jetzt]
+    neu = []
+    if not ruhe_ende(jetzt, cfg["ruhezeiten"]):
+        if per_webseite and not speicher.get("begruesst"):
+            speicher["begruesst"] = ntfy.sende(
+                "Push ist eingerichtet", "Ab jetzt bekommst du hier die Verkaufsstarts von Hannover 96.", prioritaet=3)
+        neu = melde_neue(aktiv, speicher["gemeldet"], ntfy)
+        melde_unklare(artikel, speicher["gemeldet"], ntfy, jetzt)
+    erinnere(aktiv, cfg, speicher["erinnerungen"], ntfy, jetzt, neu)
+
+
+def lauf(cfg, state, ntfy, jetzt, sofort=False, web_fabrik=Webseite, profile=None, ntfy_fabrik=Ntfy):
     """Ein kompletter Durchgang. Gibt die aktuelle Terminliste zurück."""
     letzter = state.get("letzter_abruf")
     # 2 Minuten Toleranz, sonst rutscht der Abruf wegen Sekundenabweichungen einen Lauf weiter.
@@ -244,14 +317,12 @@ def lauf(cfg, state, ntfy, jetzt, sofort=False, web_fabrik=Webseite):
     termine = baue_termine(state, cfg, jetzt)
     aktiv = [t for t in termine if passt(t, cfg) and datetime.fromisoformat(t["start"]) > jetzt]
     log.info("%d Termine, davon %d kommend und passend zu config.yml", len(termine), len(aktiv))
-    if ntfy:
-        neu = []
-        if not nachts:
-            neu = melde_neue(aktiv, state["gemeldet"], ntfy)
-            melde_unklare(state["artikel"], ntfy)
-        erinnere(aktiv, cfg, state["erinnerungen"], ntfy, jetzt, neu)
-    else:
-        log.warning("Secret NTFY_TOPIC fehlt, es werden keine Nachrichten gesendet.")
+    empfaenger = baue_empfaenger(cfg, state, ntfy, profile, ntfy_fabrik)
+    if not empfaenger:
+        log.warning("Kein Empfänger: Secret NTFY_TOPIC fehlt, und auf der Webseite ist niemand angemeldet.")
+    for einstellungen, speicher, ziel, per_webseite in empfaenger:
+        benachrichtige(einstellungen, speicher, ziel, per_webseite, termine, state["artikel"], jetzt)
+    log.info("%d Empfänger versorgt", len(empfaenger))
     raeume_auf(state, jetzt)
     return termine
 
@@ -260,11 +331,12 @@ def fuer_webseite(termine, state, cfg):
     spiele = state["spielplan"].get("spiele", [])
     return {
         "stand": state.get("letzter_erfolg"),
+        "dienst": cfg["dienst_adresse"],
         "termine": termine,
         "gegner": sorted({s["gegner"] for s in spiele}),
         # Vorgabe für die Schalter der Webseite, damit sie zu den Push-Nachrichten passen
         "push": {k: cfg[k] for k in
-                 ("heimspiele", "auswaertsspiele", "phasen", "wettbewerbe", "gegner", "berechnete_termine_melden")},
+                 ("heimspiele", "auswaertsspiele", "phasen", "wettbewerbe", "gegner", "berechnete_termine_melden", "vorwarnzeiten")},
     }
 
 
@@ -285,11 +357,19 @@ def main():
         log.error("config.yml ist fehlerhaft: %s", fehler)
         return 1
     thema = os.environ.get("NTFY_TOPIC", "").strip()
-    ntfy = Ntfy(thema, os.environ.get("NTFY_TOKEN", "").strip()) if thema else None
+    token = os.environ.get("NTFY_TOKEN", "").strip()
+    ntfy = Ntfy(thema, token) if thema else None
+
+    profile, schluessel = None, os.environ.get("ABRUF_SCHLUESSEL", "").strip()
+    if cfg["dienst_adresse"] and schluessel:
+        profile = hole_profile(cfg["dienst_adresse"], schluessel)
+    elif cfg["dienst_adresse"]:
+        log.error("Secret ABRUF_SCHLUESSEL fehlt, Profile der Webseite werden nicht geladen.")
 
     state = {"spielplan": {}, "artikel": {}, "gemeldet": {}, "erinnerungen": {}, **lade_json(STATE, {})}
     try:
-        termine = lauf(cfg, state, ntfy, datetime.now(BERLIN), opt.sofort)
+        termine = lauf(cfg, state, ntfy, datetime.now(BERLIN), opt.sofort, profile=profile,
+                       ntfy_fabrik=lambda t: Ntfy(t, token))
         speichere_json(TERMINE, fuer_webseite(termine, state, cfg))
     finally:
         speichere_json(STATE, state)  # auch bei Fehlern, sonst würde doppelt gemeldet

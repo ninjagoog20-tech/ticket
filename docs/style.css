@@ -64,13 +64,13 @@ section { margin-bottom: 40px; }
 .ticket.geschaetzt .status { color: var(--gruen-hell); }
 
 /* ---------- Liste ---------- */
-ol { list-style: none; margin-top: 8px; }
-ol li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
-ol time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
-ol time span { display: block; font-weight: 400; font-size: 15px; color: var(--leise); }
-ol strong { display: block; line-height: 1.3; }
-ol p { color: var(--leise); font-size: 15px; }
-ol .marke { color: var(--gruen-hell); }
+#liste { list-style: none; margin-top: 8px; }
+#liste li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+#liste time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#liste time span { display: block; font-weight: 400; font-size: 15px; color: var(--leise); }
+#liste strong { display: block; line-height: 1.3; }
+#liste p { color: var(--leise); font-size: 15px; }
+#liste .marke { color: var(--gruen-hell); }
 
 /* ---------- Einstellungen ---------- */
 fieldset { border: 0; margin-top: 24px; }
@@ -85,6 +85,18 @@ input[role="switch"]:checked::after { transform: translateX(20px); }
 select, button { font: inherit; font-size: 16px; color: var(--weiss); background: var(--flaeche); border: 1px solid #59635d; border-radius: 10px; min-height: 40px; padding: 6px 12px; }
 .abweichung { margin-top: 16px; }
 .abweichung button { display: block; margin-top: 10px; background: var(--gruen); border-color: var(--gruen); font-weight: 600; min-height: 44px; }
+
+.schritte { list-style: decimal; padding-left: 22px; }
+.schritte li { display: list-item; padding: 10px 0; border: 0; }
+.schritte input { font: inherit; font-size: 16px; width: 100%; min-height: 44px; margin-top: 8px; padding: 8px 12px; color: var(--weiss); background: var(--flaeche); border: 1px solid #59635d; border-radius: 10px; }
+.kopierzeile { display: flex; gap: 8px; align-items: end; }
+.kopierzeile input { min-width: 0; }
+input[type="time"] { font: inherit; font-size: 16px; min-height: 40px; min-width: 100px; padding: 6px 10px; color: var(--weiss); background: var(--flaeche); border: 1px solid #59635d; border-radius: 10px; }
+button { cursor: pointer; }
+button:disabled { opacity: .6; }
+.haupt { width: 100%; min-height: 52px; margin-top: 24px; font-size: 17px; font-weight: 700; background: var(--gruen); border-color: var(--gruen); }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.knoepfe button { flex: 1; min-height: 44px; }
 
 footer { color: var(--leise); font-size: 15px; border-top: 1px solid var(--linie); padding-top: 20px; }
 footer p + p { margin-top: 10px; }

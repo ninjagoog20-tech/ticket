@@ -60,6 +60,11 @@ schaetzung:
   tage_auswaerts: 21   # dasselbe für Auswärtsspiele
   tage_voraus: 60      # nur Spiele schätzen, die höchstens so weit entfernt sind
 
+# --- Zwischendienst für Push-Einstellungen auf der Webseite -----------
+# Adresse deines Cloudflare-Dienstes, z. B. "https://ticketalarm.DEIN-NAME.workers.dev"
+# Leer lassen = Push-Nachrichten nur über diese Datei einstellen.
+dienst_adresse: "https://ticketalarm.ninjagoog20.workers.dev"
+
 # --- Abruf ------------------------------------------------------------
 # Wie oft hannover96.de höchstens abgefragt wird (mindestens 10 Minuten).
 # 30 reicht: 96 kündigt Verkäufe meist Tage vorher an. Erinnerungen kommen

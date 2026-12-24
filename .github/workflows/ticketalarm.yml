@@ -52,6 +52,7 @@ jobs:
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}   # freiwillig, siehe README
+          ABRUF_SCHLUESSEL: ${{ secrets.ABRUF_SCHLUESSEL }}   # für den Zwischendienst
           SOFORT: ${{ github.event_name != 'schedule' && '--sofort' || '' }}
           TEST: ${{ inputs.test_push && '--test-push' || '' }}
         run: python scraper/main.py $SOFORT $TEST

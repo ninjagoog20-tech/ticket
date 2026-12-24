@@ -6,7 +6,7 @@ Zustellzeit. So kommen sie pünktlich, auch wenn GitHub den Zeitplan verzögert.
 
 import hashlib
 import logging
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 
 import requests
 
@@ -134,14 +134,17 @@ def melde_neue(termine, gemeldet, ntfy):
     return erledigt
 
 
-def melde_unklare(artikel, ntfy):
+def melde_unklare(artikel, gemeldet, ntfy, jetzt):
     """Weist einmalig auf Ticket-Artikel hin, aus denen kein Termin gelesen werden konnte."""
     for url, a in artikel.items():
-        if a.get("hinweis") == "offen" and ntfy.sende(
+        alter = jetzt.date() - date.fromisoformat(a["veroeffentlicht"])
+        if a["termine"] or alter > timedelta(days=3) or f"hinweis|{url}" in gemeldet:
+            continue
+        if ntfy.sende(
             "Ticket-Meldung bitte selbst ansehen",
             f"{a['titel']}\n\nDaraus konnte kein Verkaufsstart gelesen werden.", link=url, prioritaet=3,
         ):
-            a["hinweis"] = "gesendet"
+            gemeldet[f"hinweis|{url}"] = jetzt.isoformat()
 
 
 # ---------- Erinnerungen ----------

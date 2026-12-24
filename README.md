@@ -86,12 +86,38 @@ Ab jetzt läuft alles von selbst. Der Zeitplan springt nach dem Hochladen manchm
 
 | Was | Wo |
 | --- | --- |
-| Welche **Push-Nachrichten** du bekommst | `config.yml` im Repository |
 | Was die **Webseite anzeigt** | Schalter auf der Webseite, gelten nur für dieses Gerät |
+| Welche **Push-Nachrichten** du bekommst | mit Zwischendienst: auf der Webseite, Knopf „Für Push speichern“ |
+| | ohne Zwischendienst: `config.yml` im Repository |
 
-Die beiden sind getrennt, weil eine Webseite ohne Server nichts im Repository ändern kann. Die Webseite übernimmt anfangs die Werte aus `config.yml` und zeigt einen Hinweis, wenn deine Schalter davon abweichen.
+`config.yml` gilt für das Thema aus dem Secret `NTFY_TOPIC`. Trägst du auf der Webseite dasselbe Thema ein, ersetzt die Webseite diese Einstellungen für dich. So kommt nichts doppelt.
 
 So änderst du `config.yml`: Datei im Repository anklicken, Stift-Symbol anklicken, Wert ändern, **Commit changes**. Jede Einstellung ist in der Datei erklärt.
+
+## Push-Einstellungen auf der Webseite (Zwischendienst)
+
+Damit können du und deine Freunde Push-Nachrichten direkt auf der Webseite einstellen. Jedes Gerät hat eigene Einstellungen. Der Dienst läuft im kostenlosen Tarif von Cloudflare.
+
+**Bei Cloudflare**
+
+1. Lege auf <https://dash.cloudflare.com/sign-up> ein kostenloses Konto an.
+2. Speicher anlegen: **Workers KV** öffnen, **Create instance**, Name `ticketalarm-profile`, **Create**.
+3. Dienst anlegen: **Workers & Pages**, **Create application**, **Start with Hello World!**, Name `ticketalarm`, **Deploy**.
+4. **Edit code** anklicken, den vorhandenen Code löschen, den Inhalt von `cloudflare/worker.js` einfügen, **Deploy**.
+5. Im Dienst unter **Bindings**: **Add binding**, **KV namespace**, Variable name `PROFILE`, Namespace `ticketalarm-profile`.
+6. Im Dienst unter **Settings**, **Variables and Secrets**, zwei Einträge vom Typ **Secret** anlegen:
+   - `EINLADUNGSCODE`: ein Code mit mindestens 12 Zeichen, den du deinen Freunden gibst
+   - `ABRUF_SCHLUESSEL`: eine lange zufällige Zeichenfolge, die nur du kennst
+7. Kopiere die Adresse des Dienstes, sie endet auf `.workers.dev`.
+
+**Bei GitHub**
+
+1. Lege unter **Settings**, **Secrets and variables**, **Actions** das Secret `ABRUF_SCHLUESSEL` mit demselben Wert an.
+2. Trage die Adresse in `config.yml` bei `dienst_adresse` zwischen die Anführungszeichen ein.
+
+Die Webseite ist im Dienst fest eingetragen (`SEITE` in `cloudflare/worker.js`). Ändert sich deine Adresse, passe sie dort an.
+
+**Was gespeichert wird:** Thema und Einstellungen liegen bei Cloudflare. Im öffentlichen Repository steht pro Gerät nur ein Hashwert und welche Termine gemeldet wurden. Einzelne Geräte kannst du bei Cloudflare unter **Workers KV** löschen. Änderst du den Einladungscode, bleiben angemeldete Geräte aktiv, brauchen zum Ändern aber den neuen Code.
 
 ## Welche Nachrichten kommen?
 
@@ -116,6 +142,8 @@ Dauerkarten und Freundschaftsspiele werden nicht gemeldet.
 | Im Lauf steht „Secret NTFY_TOPIC fehlt“ | Schritt 4 wiederholen, der Name muss genau stimmen. |
 | Im Lauf steht „ntfy meldet Fehler 429“ | Zu viele Nachrichten von derselben GitHub-Adresse, die du dir mit anderen teilst. Das Programm versucht es beim nächsten Lauf erneut. Passiert es oft: kostenloses Konto auf ntfy.sh anlegen, dort einen Access Token erzeugen und als zweites Secret `NTFY_TOKEN` speichern. |
 | Der Teil „webseite“ ist rot | Schritt 5 prüfen: Source muss **GitHub Actions** sein. Dann den Lauf erneut starten. |
+| „Profile der Webseite nicht ladbar“ | `ABRUF_SCHLUESSEL` muss bei GitHub und Cloudflare genau gleich sein, `dienst_adresse` muss stimmen. |
+| Webseite: „Der Dienst ist nicht erreichbar“ | Adresse in `config.yml` und `SEITE` in `worker.js` prüfen. |
 | „config.yml ist fehlerhaft“ | Die Meldung nennt die Stelle. Meist fehlt ein Leerzeichen nach dem Doppelpunkt. |
 | Webseite meldet alte Daten | Unter **Actions** nachsehen. GitHub schaltet Zeitpläne ab, wenn 60 Tage nichts im Repository passiert. Dann dort auf **Enable workflow** klicken. |
 
@@ -134,6 +162,7 @@ ticketalarm/
 │   ├── quellen.py                      ruft hannover96.de und OpenLigaDB ab
 │   ├── parser.py                       liest Verkaufsstarts aus den Artikeln
 │   └── benachrichtigung.py             Filter, Ruhezeiten, Push über ntfy
+├── cloudflare/worker.js                Zwischendienst für Push-Einstellungen
 ├── docs/                               die Webseite
 │   ├── index.html, style.css, app.js
 │   ├── manifest.json, icon-*.png

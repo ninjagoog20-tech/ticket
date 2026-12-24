@@ -57,9 +57,13 @@
 
     <section aria-labelledby="einst-titel">
       <h2 id="einst-titel">Einstellungen</h2>
-      <p class="leise">
+      <p class="leise" id="erklaerung-config">
         Diese Schalter ändern nur die Anzeige auf diesem Gerät. Deine Push-Nachrichten stellst du in der Datei
         <a id="config-link">config.yml</a> ein.
+      </p>
+      <p class="leise" id="erklaerung-dienst" hidden>
+        Die Schalter ändern sofort die Anzeige. Für Push-Nachrichten gelten sie, sobald du unten auf
+        „Für Push speichern“ tippst.
       </p>
       <p id="abweichung" class="abweichung" hidden>
         Die Anzeige weicht gerade von deinen Push-Nachrichten ab.
@@ -97,6 +101,50 @@
           </label>
           <div id="gegner" hidden></div>
         </fieldset>
+      </form>
+    </section>
+
+    <section id="push-bereich" aria-labelledby="push-titel" hidden>
+      <h2 id="push-titel">Push-Nachrichten</h2>
+      <p class="leise" id="push-stand"></p>
+      <form id="push-formular">
+        <fieldset id="einrichten">
+          <legend>Einmal einrichten</legend>
+          <ol class="schritte">
+            <li>Installiere die kostenlose App <a href="https://apps.apple.com/app/ntfy/id1625396347" target="_blank" rel="noopener">ntfy</a> und erlaube Mitteilungen.</li>
+            <li>
+              Kopiere dein Thema. Tippe in ntfy auf + und füge es ein.
+              <span class="kopierzeile">
+                <input id="thema" name="thema" aria-label="Dein ntfy-Thema" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" required minlength="10" maxlength="64" pattern="[A-Za-z0-9_\-]+" title="Nur Buchstaben, Ziffern, - und _">
+                <button type="button" id="kopieren">Kopieren</button>
+              </span>
+            </li>
+            <li>
+              Gib den Einladungscode ein.
+              <input id="code" name="code" type="password" aria-label="Einladungscode" autocomplete="off" required>
+            </li>
+          </ol>
+        </fieldset>
+        <fieldset>
+          <legend>Erinnern vor dem Start</legend>
+          <label>24 Stunden <input type="checkbox" role="switch" name="vorwarnzeit" value="1440"></label>
+          <label>3 Stunden <input type="checkbox" role="switch" name="vorwarnzeit" value="180"></label>
+          <label>1 Stunde <input type="checkbox" role="switch" name="vorwarnzeit" value="60"></label>
+          <label>15 Minuten <input type="checkbox" role="switch" name="vorwarnzeit" value="15"></label>
+          <label>5 Minuten <input type="checkbox" role="switch" name="vorwarnzeit" value="5"></label>
+          <label>Auch an geschätzte Termine erinnern <input type="checkbox" role="switch" name="geschaetzte_push"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Ruhezeit</legend>
+          <label>Keine Nachrichten in der Ruhezeit <input type="checkbox" role="switch" name="ruhe"></label>
+          <label>Von <input type="time" name="von" required></label>
+          <label>Bis <input type="time" name="bis" required></label>
+        </fieldset>
+        <button class="haupt">Für Push speichern</button>
+        <p id="push-meldung" class="abweichung" role="status" hidden></p>
+        <div id="push-extra" class="knoepfe" hidden>
+          <button type="button" id="abmelden">Push ausschalten</button>
+        </div>
       </form>
     </section>
   </main>

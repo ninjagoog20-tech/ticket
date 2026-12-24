@@ -4,6 +4,7 @@
    die der GitHub-Workflow regelmäßig aktualisiert. */
 
 const SPEICHER = "ticketalarm-einstellungen";
+const PUSH_SPEICHER = "ticketalarm-push"; // {id, code, thema, einstellungen}, nur auf diesem Gerät
 const LAEUFT_ANZEIGE = 60 * 60 * 1000; // nach dem Start noch 1 Stunde "Der Verkauf läuft" zeigen
 const VERALTET = 24 * 60 * 60 * 1000;
 const PHASEN = {
@@ -17,6 +18,7 @@ const formular = $("einstellungen");
 let daten = null;
 let einstellungen = null;
 let aktuell = null; // Termin im Countdown
+let push = null; // gespeichertes Push-Profil dieses Geräts
 
 // ---------- Zeit: immer Europe/Berlin, egal wo das iPhone gerade ist ----------
 
@@ -30,9 +32,9 @@ const uhrzeit = format({ hour: "2-digit", minute: "2-digit" });
 
 // ---------- Einstellungen ----------
 
-/** Vorgabe: dieselben Werte wie in config.yml. */
+/** Die Werte, nach denen dieses Gerät Push-Nachrichten bekommt, sonst die aus config.yml. */
 function pushVorgabe() {
-  const p = daten.push;
+  const p = push?.einstellungen ?? daten.push;
   const passtZurListe = (name) => p.gegner.liste.some((g) => name.toLowerCase().includes(g.toLowerCase()));
   return {
     heimspiele: p.heimspiele,
@@ -61,10 +63,10 @@ function ladeEinstellungen() {
   }
 }
 
-function speichereEinstellungen(werte) {
+function speichere(name, werte) {
   try {
-    if (werte) localStorage.setItem(SPEICHER, JSON.stringify(werte));
-    else localStorage.removeItem(SPEICHER);
+    if (werte) localStorage.setItem(name, JSON.stringify(werte));
+    else localStorage.removeItem(name);
   } catch { /* privater Modus: Einstellungen gelten dann nur bis zum Schließen */ }
 }
 
@@ -113,12 +115,12 @@ formular.addEventListener("change", ({ target }) => {
     const [objekt, schluessel] = feld(target.name);
     objekt[schluessel] = target.checked;
   }
-  speichereEinstellungen(einstellungen);
+  speichere(SPEICHER, einstellungen);
   zeigeTermine();
 });
 
 $("zuruecksetzen").addEventListener("click", () => {
-  speichereEinstellungen(null);
+  speichere(SPEICHER, null);
   einstellungen = pushVorgabe();
   zeigeEinstellungen();
   zeigeTermine();
@@ -130,8 +132,10 @@ const spielname = (t) => (t.heim ? `Hannover 96 – ${t.gegner}` : `${t.gegner} 
 const ort = (t) => (t.heim ? "Heimspiel" : "Auswärtsspiel");
 
 function pushHinweis(t) {
-  if (!passt(t, { ...pushVorgabe(), geschaetzte: true })) return "Für diesen Termin sind Push-Nachrichten in config.yml aus.";
-  if (t.status === "bestätigt" || daten.push.berechnete_termine_melden) return "Push-Nachrichten sind für diesen Termin an.";
+  if (daten.dienst && !push) return "Push-Nachrichten sind auf diesem Gerät noch nicht eingerichtet.";
+  if (!passt(t, { ...pushVorgabe(), geschaetzte: true })) return "Für diesen Termin bekommst du keine Push-Nachrichten.";
+  const quelle = push?.einstellungen ?? daten.push;
+  if (t.status === "bestätigt" || quelle.berechnete_termine_melden) return "Push-Nachrichten sind für diesen Termin an.";
   return "Du bekommst eine Push-Nachricht, sobald 96 den Termin bestätigt.";
 }
 
@@ -189,7 +193,7 @@ function zeigeTermine() {
   $("liste-leer").hidden = offen.length > 1;
 
   const ohneSchaetzung = ({ geschaetzte, ...rest }) => JSON.stringify({ ...rest, gegner: rest.modus === "alle" ? [] : [...rest.gegner].sort() });
-  $("abweichung").hidden = ohneSchaetzung(einstellungen) === ohneSchaetzung(pushVorgabe());
+  $("abweichung").hidden = (daten.dienst && !push) || ohneSchaetzung(einstellungen) === ohneSchaetzung(pushVorgabe());
   tick();
 }
 
@@ -210,6 +214,134 @@ function tick() {
   $("sekunden").textContent = zwei(sekunden % 60);
 }
 
+// ---------- Push-Profil beim Zwischendienst ----------
+
+const pushFormular = $("push-formular");
+
+function zufall(bytes) {
+  return [...crypto.getRandomValues(new Uint8Array(bytes))].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function ladePush() {
+  try {
+    push = JSON.parse(localStorage.getItem(PUSH_SPEICHER));
+  } catch {
+    push = null;
+  }
+}
+
+function zeigePush() {
+  $("push-bereich").hidden = !daten.dienst;
+  $("erklaerung-dienst").hidden = !daten.dienst;
+  $("erklaerung-config").hidden = Boolean(daten.dienst);
+  $("push-stand").textContent = push
+    ? "Push ist auf diesem Gerät eingerichtet. Nach Änderungen bitte wieder speichern."
+    : "Jedes Gerät bekommt eigene Einstellungen. Auf dem iPhone zuerst die Seite zum Home-Bildschirm hinzufügen und dort einrichten.";
+  $("push-extra").hidden = !push;
+}
+
+/** Füllt das Formular einmal beim Öffnen, damit laufende Eingaben nicht überschrieben werden. */
+function fuellePush() {
+  const f = pushFormular.elements;
+  const e = push?.einstellungen;
+  const zeiten = e?.vorwarnzeiten ?? daten.push.vorwarnzeiten;
+  for (const kasten of pushFormular.querySelectorAll('[name="vorwarnzeit"]')) {
+    kasten.checked = zeiten.includes(Number(kasten.value));
+  }
+  f.geschaetzte_push.checked = e?.berechnete_termine_melden ?? false;
+  f.ruhe.checked = e?.ruhezeiten.aktiv ?? true;
+  f.von.value = e?.ruhezeiten.von ?? "23:00";
+  f.bis.value = e?.ruhezeiten.bis ?? "07:00";
+  f.thema.value = push?.thema ?? `h96-${zufall(10)}`;
+  f.code.value = push?.code ?? "";
+}
+
+function pushMeldung(text) {
+  $("push-meldung").textContent = text;
+  $("push-meldung").hidden = !text;
+}
+
+async function frageDienst(methode, inhalt) {
+  let antwort;
+  try {
+    antwort = await fetch(`${daten.dienst}/profil`, {
+      method: methode,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(inhalt),
+    });
+  } catch {
+    throw new Error("Der Dienst ist nicht erreichbar. Versuche es später noch einmal.");
+  }
+  if (!antwort.ok) {
+    const { fehler } = await antwort.json().catch(() => ({}));
+    throw new Error(fehler || `Der Dienst meldet Fehler ${antwort.status}.`);
+  }
+}
+
+/** Sperrt die Knöpfe während einer Anfrage und zeigt Ergebnis oder Fehler. */
+async function mitKnopfsperre(aktion) {
+  const knoepfe = pushFormular.querySelectorAll("button");
+  knoepfe.forEach((k) => { k.disabled = true; });
+  try {
+    pushMeldung(await aktion());
+  } catch (fehler) {
+    pushMeldung(fehler.message);
+  } finally {
+    knoepfe.forEach((k) => { k.disabled = false; });
+  }
+}
+
+pushFormular.addEventListener("submit", (ereignis) => {
+  ereignis.preventDefault();
+  const f = pushFormular.elements;
+  const profil = {
+    id: push?.id ?? zufall(16),
+    code: f.code.value.trim(),
+    thema: f.thema.value.trim(),
+    einstellungen: {
+      heimspiele: einstellungen.heimspiele,
+      auswaertsspiele: einstellungen.auswaertsspiele,
+      phasen: einstellungen.phasen,
+      wettbewerbe: einstellungen.wettbewerbe,
+      gegner: { modus: einstellungen.modus, liste: einstellungen.modus === "alle" ? [] : einstellungen.gegner },
+      vorwarnzeiten: [...pushFormular.querySelectorAll('[name="vorwarnzeit"]:checked')].map((k) => Number(k.value)),
+      ruhezeiten: { aktiv: f.ruhe.checked, von: f.von.value, bis: f.bis.value },
+      berechnete_termine_melden: f.geschaetzte_push.checked,
+    },
+  };
+  mitKnopfsperre(async () => {
+    await frageDienst("PUT", profil);
+    const neu = push?.thema !== profil.thema;
+    push = JSON.parse(JSON.stringify(profil)); // Kopie: spätere Schalteränderungen sollen auffallen
+    speichere(PUSH_SPEICHER, push);
+    speichere(SPEICHER, einstellungen);
+    zeigePush();
+    zeigeTermine();
+    return neu
+      ? "Gespeichert. Zur Bestätigung bekommst du eine Push-Nachricht, meist in 10 bis 30 Minuten, in der Ruhezeit erst danach. Kommt nichts an, vergleiche das Thema in der ntfy-App."
+      : "Gespeichert. Die Einstellungen gelten ab der nächsten Prüfung, meist in 10 bis 30 Minuten.";
+  });
+});
+
+$("abmelden").addEventListener("click", () => mitKnopfsperre(async () => {
+  await frageDienst("DELETE", { id: push.id, code: push.code });
+  push = null;
+  speichere(PUSH_SPEICHER, null);
+  zeigePush();
+  zeigeTermine();
+  return "Push ist aus. Schon geplante Erinnerungen der nächsten 12 Stunden können noch kommen.";
+}));
+
+$("kopieren").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText($("thema").value);
+    $("kopieren").textContent = "Kopiert";
+    setTimeout(() => { $("kopieren").textContent = "Kopieren"; }, 2000);
+  } catch {
+    $("thema").select(); // Kopieren gesperrt: Text markieren, dann von Hand kopieren
+  }
+});
+
 // ---------- Daten laden ----------
 
 function warne(text) {
@@ -218,6 +350,7 @@ function warne(text) {
 }
 
 async function lade() {
+  const erstesMal = !daten;
   try {
     const antwort = await fetch(`termine.json?t=${Date.now()}`, { cache: "no-store" });
     if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
@@ -227,7 +360,12 @@ async function lade() {
     if (!daten) $("laden").textContent = "Keine Daten.";
     return;
   }
+  if (erstesMal) {
+    ladePush();
+    fuellePush();
+  }
   einstellungen = ladeEinstellungen();
+  zeigePush();
   zeigeEinstellungen();
   zeigeTermine();
   const stand = daten.stand && Date.parse(daten.stand);

@@ -194,6 +194,53 @@ class Ablauf(unittest.TestCase):
         self.state["artikel"] = {}
         self.assertEqual(self.lauf("2026-09-15T09:00"), [])
 
+    # --- mehrere Empfänger über den Zwischendienst ---
+
+    def profil(self, thema, **werte):
+        return {"kennung": "k" + thema, "thema": thema, "einstellungen": {"vorwarnzeiten": [60], **werte}}
+
+    def lauf_mit(self, profile, zeit="2026-09-14T12:00"):
+        jetzt = datetime.fromisoformat(zeit).replace(tzinfo=BERLIN)
+        self.state["letzter_abruf"] = jetzt.isoformat()
+        self.ntfy.thema = "eigenes-thema"
+        self.andere = getattr(self, "andere", {})
+        main.lauf(self.cfg, self.state, self.ntfy, jetzt, profile=profile,
+                  ntfy_fabrik=lambda thema: self.andere.setdefault(thema, FalschesNtfy()))
+
+    def test_jeder_bekommt_nur_seine_auswahl(self):
+        profile = [self.profil("freund-a"), self.profil("freund-b", heimspiele=False), {"thema": "kaputt"},
+                   self.profil("freund-c", vorwarnzeiten="Unsinn")]
+        self.lauf_mit(profile)
+        self.lauf_mit(profile, "2026-09-14T12:10")
+        self.assertEqual(len(self.ntfy.gesendet), 1)
+        gruss = ("Push ist eingerichtet", None)
+        self.assertEqual(self.andere["freund-a"].gesendet, [gruss, ("Neuer Verkaufsstart: Dresden", None)])
+        self.assertEqual(self.andere["freund-b"].gesendet, [gruss])
+        self.assertNotIn("freund", str(self.state))  # state.json ist öffentlich
+
+    def test_dienst_ausfall_behaelt_eigene_einstellungen(self):
+        self.cfg["dienst_adresse"] = "https://x"
+        self.lauf_mit([self.profil("eigenes-thema", heimspiele=False)])
+        self.lauf_mit(None, "2026-09-14T12:10")
+        self.assertEqual([t for t, _ in self.ntfy.gesendet], ["Push ist eingerichtet"])
+        self.lauf_mit([], "2026-09-14T12:20")  # abgemeldet: wieder config.yml
+        self.assertEqual(len(self.ntfy.gesendet), 2)
+
+    def test_dienst_ausfall_vergisst_niemanden(self):
+        profile = [self.profil("freund-a")]
+        self.lauf_mit(profile)
+        self.lauf_mit(None, "2026-09-14T12:10")
+        self.lauf_mit(profile, "2026-09-14T12:20")
+        self.assertEqual(len(self.andere["freund-a"].gesendet), 2)
+        self.lauf_mit([], "2026-09-14T12:30")
+        self.assertEqual(self.state["profile"], {})
+
+    def test_unklare_meldung_genau_einmal(self):
+        self.state["artikel"]["u"]["termine"] = []
+        self.state["artikel"]["u"]["veroeffentlicht"] = "2026-09-13"
+        self.assertEqual(self.lauf("2026-09-14T12:00"), [("Ticket-Meldung bitte selbst ansehen", None)])
+        self.assertEqual(self.lauf("2026-09-14T12:10"), [])
+
     def test_ausfall_der_webseite(self):
         class Kaputt:
             def __init__(self):
