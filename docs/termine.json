@@ -1,4 +1,5 @@
 {
+ "dienst": "https://ticketalarm.ninjagoog20.workers.dev",
  "gegner": [
   "1. FC Heidenheim 1846",
   "1. FC Kaiserslautern",
@@ -32,12 +33,17 @@
    "heimspielbesucher": true,
    "mitglieder": true
   },
+  "vorwarnzeiten": [
+   1440,
+   60,
+   15
+  ],
   "wettbewerbe": {
    "2. Bundesliga": true,
    "DFB-Pokal": true
   }
  },
- "stand": "2026-12-24T22:59:01.374858+01:00",
+ "stand": "2026-12-24T23:41:30.993487+01:00",
  "termine": [
   {
    "anpfiff": "2027-02-05T18:30:00+01:00",
