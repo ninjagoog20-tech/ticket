@@ -175,9 +175,15 @@
  },
  "erinnerungen": {},
  "gemeldet": {},
- "letzter_abruf": "2026-12-24T23:41:30.993487+01:00",
- "letzter_erfolg": "2026-12-24T23:41:30.993487+01:00",
- "profile": {},
+ "letzter_abruf": "2026-12-24T23:46:56.187229+01:00",
+ "letzter_erfolg": "2026-12-24T23:46:56.187229+01:00",
+ "profile": {
+  "92bb280d36a1150a": {
+   "begruesst": true,
+   "erinnerungen": {},
+   "gemeldet": {}
+  }
+ },
  "spielplan": {
   "spiele": [
    {
