@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ticketalarm Hannover 96</title>
+  <meta name="description" content="Countdown bis zum nächsten Ticket-Verkaufsstart von Hannover 96">
+  <meta name="theme-color" content="#0b0d0c">
+  <meta name="robots" content="noindex">
+
+  <!-- iPhone: Seite vom Home-Bildschirm aus wie eine App öffnen -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Ticketalarm">
+  <link rel="apple-touch-icon" href="icon-180.png">
+  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Ticketalarm</h1>
+    <a class="shop" href="https://www.ticket-onlineshop.com/ols/h96/" target="_blank" rel="noopener">Ticketshop</a>
+  </header>
+
+  <main>
+    <p id="warnung" class="warnung" role="status" hidden></p>
+
+    <section id="naechster" class="ticket" aria-label="Nächster Verkaufsstart">
+      <p id="laden">Termine werden geladen …</p>
+      <div id="inhalt" hidden>
+        <p id="status" class="status"></p>
+        <h2 id="spiel"></h2>
+        <p id="phase" class="phase"></p>
+        <div id="uhr" class="uhr" role="timer">
+          <div><b id="tage">0</b><span>Tage</span></div>
+          <div><b id="stunden">00</b><span>Std.</span></div>
+          <div><b id="minuten">00</b><span>Min.</span></div>
+          <div><b id="sekunden">00</b><span>Sek.</span></div>
+        </div>
+        <p id="laeuft" class="laeuft" hidden>Der Verkauf läuft</p>
+        <div class="abriss">
+          <p id="start"></p>
+          <p id="push" class="leise"></p>
+          <a id="quelle" target="_blank" rel="noopener"></a>
+        </div>
+      </div>
+      <p id="leer" hidden>Kein kommender Verkaufsstart passt zu deinen Einstellungen.</p>
+    </section>
+
+    <section aria-labelledby="liste-titel">
+      <h2 id="liste-titel">Danach</h2>
+      <ol id="liste"></ol>
+      <p id="liste-leer" class="leise" hidden>Keine weiteren Termine.</p>
+    </section>
+
+    <section aria-labelledby="einst-titel">
+      <h2 id="einst-titel">Einstellungen</h2>
+      <p class="leise">
+        Diese Schalter ändern nur die Anzeige auf diesem Gerät. Deine Push-Nachrichten stellst du in der Datei
+        <a id="config-link">config.yml</a> ein.
+      </p>
+      <p id="abweichung" class="abweichung" hidden>
+        Die Anzeige weicht gerade von deinen Push-Nachrichten ab.
+        <button type="button" id="zuruecksetzen">An Push anpassen</button>
+      </p>
+      <form id="einstellungen">
+        <fieldset>
+          <legend>Spiele</legend>
+          <label>Heimspiele <input type="checkbox" role="switch" name="heimspiele"></label>
+          <label>Auswärtsspiele <input type="checkbox" role="switch" name="auswaertsspiele"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Phasen</legend>
+          <label>Mitglieder-Vorverkauf <input type="checkbox" role="switch" name="phasen.mitglieder"></label>
+          <label>Fans mit Heimspielbesuch <input type="checkbox" role="switch" name="phasen.heimspielbesucher"></label>
+          <label>Freier Verkauf <input type="checkbox" role="switch" name="phasen.freier_verkauf"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Wettbewerbe</legend>
+          <label>2. Bundesliga <input type="checkbox" role="switch" name="wettbewerbe.2. Bundesliga"></label>
+          <label>DFB-Pokal <input type="checkbox" role="switch" name="wettbewerbe.DFB-Pokal"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Termine</legend>
+          <label>Geschätzte Termine zeigen <input type="checkbox" role="switch" name="geschaetzte"></label>
+        </fieldset>
+        <fieldset>
+          <legend>Gegner</legend>
+          <label>Anzeigen
+            <select name="modus">
+              <option value="alle">Alle Gegner</option>
+              <option value="nur">Nur ausgewählte</option>
+              <option value="ausser">Alle außer ausgewählte</option>
+            </select>
+          </label>
+          <div id="gegner" hidden></div>
+        </fieldset>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Bei bestätigten Terminen ist der Countdown exakt: Die Zeit stammt aus einer Meldung von Hannover 96.
+      Bei geschätzten Terminen hat 96 noch nichts angekündigt. Dann ist der Countdown nur ein Anhaltspunkt
+      nach dem üblichen Muster.
+    </p>
+    <p>Alle Zeiten in deutscher Zeit. <span id="stand"></span></p>
+    <p>Privates Fanprojekt, keine offizielle Seite von Hannover 96. Spielplan: OpenLigaDB.</p>
+  </footer>
+
+  <noscript>Für den Countdown muss JavaScript eingeschaltet sein.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>

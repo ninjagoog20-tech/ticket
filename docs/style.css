@@ -1,0 +1,92 @@
+/* Farben: Grün, Schwarz, Weiß */
+:root {
+  --grund: #0b0d0c;
+  --flaeche: #161a18;
+  --linie: #2b322e;
+  --weiss: #fff;
+  --leise: #a9b3ad;
+  --gruen: #00843d;
+  --gruen-hell: #4fc97f;
+  --rand: 20px;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--grund);
+  color: var(--weiss);
+  font: 17px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 560px;
+  margin: 0 auto;
+  /* Platz für Notch und Home-Balken */
+  padding: calc(env(safe-area-inset-top) + 12px) var(--rand) calc(env(safe-area-inset-bottom) + 32px);
+  -webkit-text-size-adjust: 100%;
+}
+
+a { color: var(--gruen-hell); }
+:focus-visible { outline: 3px solid var(--weiss); outline-offset: 2px; }
+
+header { display: flex; justify-content: space-between; align-items: center; min-height: 44px; margin-bottom: 12px; }
+h1 { font-size: 20px; font-weight: 700; }
+h2 { font-size: 22px; line-height: 1.2; }
+.shop { padding: 11px 0 11px 16px; font-weight: 600; text-decoration: none; }
+
+section { margin-bottom: 40px; }
+.leise { color: var(--leise); font-size: 15px; }
+.warnung, .abweichung { background: var(--flaeche); border-radius: 12px; padding: 12px 16px; margin-bottom: 16px; font-size: 15px; }
+
+/* ---------- Eintrittskarte mit Countdown ---------- */
+.ticket { background: var(--gruen); border-radius: 18px; padding: 24px 20px 20px; position: relative; }
+.ticket h2 { font-size: 28px; font-weight: 800; letter-spacing: -.01em; margin: 4px 0; text-wrap: balance; }
+.status { font-size: 15px; font-weight: 600; }
+.phase { font-size: 17px; }
+
+.uhr { display: grid; grid-template-columns: repeat(4, 1fr); margin: 24px 0; }
+.uhr div { text-align: center; }
+.uhr div + div { border-left: 1px solid rgb(255 255 255 / .3); }
+.uhr b { display: block; font-size: clamp(38px, 12.5vw, 62px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.uhr span { font-size: 15px; }
+.laeuft { font-size: 34px; font-weight: 800; line-height: 1.1; margin: 24px 0; }
+
+/* Perforation: gestrichelte Linie mit zwei ausgestanzten Halbkreisen */
+.abriss { border-top: 2px dashed rgb(255 255 255 / .55); margin: 0 -20px; padding: 18px 20px 0; position: relative; }
+.abriss::before, .abriss::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--grund); }
+.abriss::before { left: -11px; }
+.abriss::after { right: -11px; }
+#start { font-weight: 700; }
+.ticket a { color: var(--weiss); display: inline-block; padding: 10px 0 0; font-weight: 600; }
+.ticket .leise { color: var(--weiss); }
+
+/* Geschätzt: Karte nur als Umriss, damit der Unterschied sofort auffällt */
+.ticket.geschaetzt { background: var(--flaeche); box-shadow: inset 0 0 0 2px var(--gruen); }
+.ticket.geschaetzt .status { color: var(--gruen-hell); }
+
+/* ---------- Liste ---------- */
+ol { list-style: none; margin-top: 8px; }
+ol li { display: grid; grid-template-columns: 92px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--linie); }
+ol time { font-weight: 700; white-space: nowrap; font-variant-numeric: tabular-nums; }
+ol time span { display: block; font-weight: 400; font-size: 15px; color: var(--leise); }
+ol strong { display: block; line-height: 1.3; }
+ol p { color: var(--leise); font-size: 15px; }
+ol .marke { color: var(--gruen-hell); }
+
+/* ---------- Einstellungen ---------- */
+fieldset { border: 0; margin-top: 24px; }
+legend { font-weight: 700; margin-bottom: 4px; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 50px; border-bottom: 1px solid var(--linie); }
+
+input[role="switch"] { appearance: none; -webkit-appearance: none; flex: none; width: 52px; height: 32px; border-radius: 16px; background: #59635d; position: relative; cursor: pointer; transition: background .15s; }
+input[role="switch"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: var(--weiss); transition: transform .15s; }
+input[role="switch"]:checked { background: var(--gruen); }
+input[role="switch"]:checked::after { transform: translateX(20px); }
+#gegner input { width: 22px; height: 22px; accent-color: var(--gruen); }
+select, button { font: inherit; font-size: 16px; color: var(--weiss); background: var(--flaeche); border: 1px solid #59635d; border-radius: 10px; min-height: 40px; padding: 6px 12px; }
+.abweichung { margin-top: 16px; }
+.abweichung button { display: block; margin-top: 10px; background: var(--gruen); border-color: var(--gruen); font-weight: 600; min-height: 44px; }
+
+footer { color: var(--leise); font-size: 15px; border-top: 1px solid var(--linie); padding-top: 20px; }
+footer p + p { margin-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

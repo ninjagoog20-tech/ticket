@@ -1,0 +1,67 @@
+# =====================================================================
+#  EINSTELLUNGEN FÜR DEINE PUSH-NACHRICHTEN
+#
+#  true  = an
+#  false = aus
+#
+#  Wichtig: Die Leerzeichen am Zeilenanfang nicht verändern.
+#  Alles hinter einem # ist nur Erklärung und hat keine Wirkung.
+# =====================================================================
+
+# --- Welche Spiele? ---------------------------------------------------
+heimspiele: true
+auswaertsspiele: true
+
+# --- Welche Verkaufsphasen? -------------------------------------------
+phasen:
+  mitglieder: true          # Vorkaufsrecht für Mitglieder (auswärts auch Dauerkarten)
+  heimspielbesucher: true   # Zwischenphase für Fans, die schon ein Heimspiel besucht haben
+  freier_verkauf: true      # Verkauf für alle
+
+# --- Welche Wettbewerbe? ----------------------------------------------
+wettbewerbe:
+  "2. Bundesliga": true
+  "DFB-Pokal": true
+
+# --- Welche Gegner? ---------------------------------------------------
+# modus: alle    = jeder Gegner (die Liste wird ignoriert)
+# modus: nur     = nur Gegner aus der Liste
+# modus: ausser  = alle Gegner bis auf die aus der Liste
+#
+# Ein Teil des Namens reicht. Beispiel:
+#   modus: nur
+#   liste: ["Braunschweig", "St. Pauli"]
+gegner:
+  modus: alle
+  liste: []
+
+# --- Wann erinnern? ---------------------------------------------------
+# Minuten vor dem Verkaufsstart. 1440 = 24 Stunden, 60 = 1 Stunde.
+# Leere Liste [] = keine Erinnerungen, nur die Meldung bei der Ankündigung.
+vorwarnzeiten: [1440, 60, 15]
+
+# --- Ruhezeiten (deutsche Zeit) ---------------------------------------
+# In dieser Zeit kommt keine Nachricht. Fällige Nachrichten folgen direkt
+# danach, außer der Verkauf hat dann schon begonnen.
+# Auch hannover96.de wird in dieser Zeit nicht abgefragt.
+ruhezeiten:
+  aktiv: true
+  von: "23:00"
+  bis: "07:00"
+
+# --- Geschätzte Termine -----------------------------------------------
+# Hat 96 noch nichts angekündigt, schätzt das Programm den Termin nach dem
+# üblichen Muster. Solche Termine heißen "berechnet" und können falsch sein.
+# true = auch an geschätzte Termine erinnern
+berechnete_termine_melden: false
+
+schaetzung:
+  tage_heim: 31        # Vorverkauf startet etwa so viele Tage vor einem Heimspiel
+  tage_auswaerts: 21   # dasselbe für Auswärtsspiele
+  tage_voraus: 60      # nur Spiele schätzen, die höchstens so weit entfernt sind
+
+# --- Abruf ------------------------------------------------------------
+# Wie oft hannover96.de höchstens abgefragt wird (mindestens 10 Minuten).
+# 30 reicht: 96 kündigt Verkäufe meist Tage vorher an. Erinnerungen kommen
+# trotzdem pünktlich, sie hängen nicht von diesem Wert ab.
+abruf_intervall_minuten: 30

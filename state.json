@@ -1,0 +1,509 @@
+{
+ "artikel": {
+  "https://www.hannover96.de/newscenter/news/details/37727-auswaertsspiel-am-12-dezember-ticketverkauf-fuer-kiel-startet-am-mittwoch.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83746",
+     "start": "2026-11-25T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83746",
+     "start": "2026-11-27T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Auswärtsspiel am 12. Dezember: Ticketverkauf für Kiel startet am Mittwoch",
+   "titel_in_liste": "Auswärtsspiel am 12. Dezember: Ticketverkauf für Kiel startet am Mittwoch",
+   "veroeffentlicht": "2026-11-20"
+  },
+  "https://www.hannover96.de/newscenter/news/details/auswaertsspiel-am-8-november-ticketverkauf-fuer-heidenheim-startet-am-mittwoch.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83678",
+     "start": "2026-10-23T10:00:00+02:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83678",
+     "start": "2026-10-21T10:00:00+02:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Auswärtsspiel am 8. November: Ticketverkauf für Heidenheim startet am Mittwoch",
+   "titel_in_liste": "Auswärtsspiel am 8. November: Ticketverkauf für Heidenheim startet am Mittwoch",
+   "veroeffentlicht": "2026-10-19"
+  },
+  "https://www.hannover96.de/newscenter/news/details/mitglieder-haben-vorkaufsrecht-ticketverkauf-fuers-heimspiel-gegen-fuerth-startet-am-montag.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83694",
+     "start": "2026-10-21T10:00:00+02:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83694",
+     "start": "2026-10-19T10:00:00+02:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Mitglieder haben Vorkaufsrecht: Ticketverkauf fürs Heimspiel gegen Fürth startet am Montag",
+   "titel_in_liste": "Mitglieder haben Vorkaufsrecht: Ticketverkauf fürs Heimspiel gegen Fürth startet am Montag",
+   "veroeffentlicht": "2026-10-19"
+  },
+  "https://www.hannover96.de/newscenter/news/details/new6ae9b97acbb74897841577-letzte-heimspiele-des-jahres-ticketverkauf-fuer-hertha-und-kaiserslautern-startet-am-mittwoch.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83731",
+     "start": "2026-11-13T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83731",
+     "start": "2026-11-04T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "heimspielbesucher",
+     "spiel_id": "83731",
+     "start": "2026-11-06T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83756",
+     "start": "2026-11-13T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83756",
+     "start": "2026-11-04T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "heimspielbesucher",
+     "spiel_id": "83756",
+     "start": "2026-11-06T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Letzte Heimspiele des Jahres: Ticketverkauf für Hertha und Kaiserslautern startet am Mittwoch",
+   "titel_in_liste": "Letzte Heimspiele des Jahres: Freier Verkauf für Hertha und Kaiserslautern gestartet",
+   "veroeffentlicht": "2026-11-13"
+  },
+  "https://www.hannover96.de/newscenter/news/details/new6b11728e8a053963450739-erstes-heimspiel-im-neuen-jahr-ticketverkauf-fuer-cottbus-startet-am-montag.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83858",
+     "start": "2026-12-09T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83858",
+     "start": "2026-12-07T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Erstes Heimspiel im neuen Jahr: Freier Ticketverkauf für Cottbus läuft",
+   "titel_in_liste": "Erstes Heimspiel im neuen Jahr: Freier Ticketverkauf für Cottbus läuft",
+   "veroeffentlicht": "2026-12-09"
+  },
+  "https://www.hannover96.de/newscenter/news/details/new6b200145548f8795761853-erstes-pflichtspiel-im-neuen-jahr-ticketverkauf-fuer-bielefeld-startet-am-mittwoch.html": {
+   "gefunden": "2026-12-24T22:42:35.084308+01:00",
+   "geprueft": "2026-12-24T22:42:35.084308+01:00",
+   "hinweis": null,
+   "termine": [
+    {
+     "phase": "mitglieder",
+     "spiel_id": "83774",
+     "start": "2026-12-16T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    },
+    {
+     "phase": "freier_verkauf",
+     "spiel_id": "83774",
+     "start": "2026-12-18T10:00:00+01:00",
+     "status": "bestätigt",
+     "uhrzeit_bestaetigt": true
+    }
+   ],
+   "titel": "Erstes Pflichtspiel im neuen Jahr: Ticketverkauf für Bielefeld startet am Mittwoch",
+   "titel_in_liste": "Erstes Pflichtspiel im neuen Jahr: Ticketverkauf für Bielefeld startet am Mittwoch",
+   "veroeffentlicht": "2026-12-14"
+  }
+ },
+ "erinnerungen": {},
+ "gemeldet": {},
+ "letzter_abruf": "2026-12-24T22:42:35.084308+01:00",
+ "letzter_erfolg": "2026-12-24T22:42:35.084308+01:00",
+ "spielplan": {
+  "spiele": [
+   {
+    "anpfiff": "2026-08-09T13:30:00+02:00",
+    "gegner": "Energie Cottbus",
+    "gegner_kurz": "Cottbus",
+    "heim": false,
+    "id": "83525",
+    "runde": "1. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-08-16T13:30:00+02:00",
+    "gegner": "VfL Wolfsburg",
+    "gegner_kurz": "Wolfsburg",
+    "heim": true,
+    "id": "83526",
+    "runde": "2. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-08-22T15:30:00+02:00",
+    "gegner": "SV Hemelingen",
+    "gegner_kurz": "Hemelingen",
+    "heim": false,
+    "id": "81847",
+    "runde": "1. Runde",
+    "wettbewerb": "DFB-Pokal"
+   },
+   {
+    "anpfiff": "2026-08-30T13:30:00+02:00",
+    "gegner": "SV Darmstadt 98",
+    "gegner_kurz": "Darmstadt",
+    "heim": false,
+    "id": "83541",
+    "runde": "3. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-09-04T18:30:00+02:00",
+    "gegner": "Karlsruher SC",
+    "gegner_kurz": "Karlsruhe",
+    "heim": true,
+    "id": "83550",
+    "runde": "4. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-09-11T18:30:00+02:00",
+    "gegner": "1. FC Nürnberg",
+    "gegner_kurz": "Nürnberg",
+    "heim": false,
+    "id": "83570",
+    "runde": "5. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-09-20T13:30:00+02:00",
+    "gegner": "VfL Bochum",
+    "gegner_kurz": "Bochum",
+    "heim": true,
+    "id": "83593",
+    "runde": "6. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-10-10T13:00:00+02:00",
+    "gegner": "1. FC Magdeburg",
+    "gegner_kurz": "Magdeburg",
+    "heim": false,
+    "id": "83617",
+    "runde": "7. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-10-17T20:30:00+02:00",
+    "gegner": "FC St. Pauli",
+    "gegner_kurz": "St. Pauli",
+    "heim": true,
+    "id": "83627",
+    "runde": "8. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-10-25T13:30:00+01:00",
+    "gegner": "Eintracht Braunschweig",
+    "gegner_kurz": "Braunschweig",
+    "heim": false,
+    "id": "83660",
+    "runde": "9. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-10-28T20:45:00+01:00",
+    "gegner": "1. FC Kaiserslautern",
+    "gegner_kurz": "Kaiserslautern",
+    "heim": true,
+    "id": "87629",
+    "runde": "2. Runde",
+    "wettbewerb": "DFB-Pokal"
+   },
+   {
+    "anpfiff": "2026-11-01T13:30:00+01:00",
+    "gegner": "Dynamo Dresden",
+    "gegner_kurz": "Dresden",
+    "heim": true,
+    "id": "83665",
+    "runde": "10. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-11-08T13:30:00+01:00",
+    "gegner": "1. FC Heidenheim 1846",
+    "gegner_kurz": "Heidenheim",
+    "heim": false,
+    "id": "83678",
+    "runde": "11. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-11-21T13:00:00+01:00",
+    "gegner": "SpVgg Greuther Fürth",
+    "gegner_kurz": "Fürth",
+    "heim": true,
+    "id": "83694",
+    "runde": "12. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-11-28T20:30:00+01:00",
+    "gegner": "VfL Osnabrück",
+    "gegner_kurz": "Osnabrück",
+    "heim": false,
+    "id": "83722",
+    "runde": "13. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-12-05T20:30:00+01:00",
+    "gegner": "Hertha BSC",
+    "gegner_kurz": "Hertha",
+    "heim": true,
+    "id": "83731",
+    "runde": "14. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-12-12T13:00:00+01:00",
+    "gegner": "Holstein Kiel",
+    "gegner_kurz": "Kiel",
+    "heim": false,
+    "id": "83746",
+    "runde": "15. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2026-12-20T13:30:00+01:00",
+    "gegner": "1. FC Kaiserslautern",
+    "gegner_kurz": "Kaiserslautern",
+    "heim": true,
+    "id": "83756",
+    "runde": "16. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-01-15T18:30:00+01:00",
+    "gegner": "DSC Arminia Bielefeld",
+    "gegner_kurz": "Bielefeld",
+    "heim": false,
+    "id": "83774",
+    "runde": "17. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-01-23T13:00:00+01:00",
+    "gegner": "Energie Cottbus",
+    "gegner_kurz": "Cottbus",
+    "heim": true,
+    "id": "83858",
+    "runde": "18. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-01-31T13:30:00+01:00",
+    "gegner": "VfL Wolfsburg",
+    "gegner_kurz": "Wolfsburg",
+    "heim": false,
+    "id": "83869",
+    "runde": "19. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-02-05T18:30:00+01:00",
+    "gegner": "SV Darmstadt 98",
+    "gegner_kurz": "Darmstadt",
+    "heim": true,
+    "id": "83888",
+    "runde": "20. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-02-12T18:30:00+01:00",
+    "gegner": "Karlsruher SC",
+    "gegner_kurz": "Karlsruhe",
+    "heim": false,
+    "id": "83901",
+    "runde": "21. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-02-20T20:30:00+01:00",
+    "gegner": "1. FC Nürnberg",
+    "gegner_kurz": "Nürnberg",
+    "heim": true,
+    "id": "83906",
+    "runde": "22. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-02-28T13:30:00+01:00",
+    "gegner": "VfL Bochum",
+    "gegner_kurz": "Bochum",
+    "heim": false,
+    "id": "83919",
+    "runde": "23. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-03-03T18:30:00+01:00",
+    "gegner": "1. FC Magdeburg",
+    "gegner_kurz": "Magdeburg",
+    "heim": true,
+    "id": "83924",
+    "runde": "24. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-03-07T13:30:00+01:00",
+    "gegner": "FC St. Pauli",
+    "gegner_kurz": "St. Pauli",
+    "heim": false,
+    "id": "83932",
+    "runde": "25. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-03-14T13:30:00+01:00",
+    "gegner": "Eintracht Braunschweig",
+    "gegner_kurz": "Braunschweig",
+    "heim": true,
+    "id": "83943",
+    "runde": "26. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-03-21T13:30:00+01:00",
+    "gegner": "Dynamo Dresden",
+    "gegner_kurz": "Dresden",
+    "heim": false,
+    "id": "83954",
+    "runde": "27. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-04-04T13:30:00+02:00",
+    "gegner": "1. FC Heidenheim 1846",
+    "gegner_kurz": "Heidenheim",
+    "heim": true,
+    "id": "83961",
+    "runde": "28. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-04-11T13:30:00+02:00",
+    "gegner": "SpVgg Greuther Fürth",
+    "gegner_kurz": "Fürth",
+    "heim": false,
+    "id": "83975",
+    "runde": "29. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-04-18T13:30:00+02:00",
+    "gegner": "VfL Osnabrück",
+    "gegner_kurz": "Osnabrück",
+    "heim": true,
+    "id": "83979",
+    "runde": "30. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-04-25T13:30:00+02:00",
+    "gegner": "Hertha BSC",
+    "gegner_kurz": "Hertha",
+    "heim": false,
+    "id": "83987",
+    "runde": "31. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-05-09T13:30:00+02:00",
+    "gegner": "Holstein Kiel",
+    "gegner_kurz": "Kiel",
+    "heim": true,
+    "id": "84052",
+    "runde": "32. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-05-16T13:30:00+02:00",
+    "gegner": "1. FC Kaiserslautern",
+    "gegner_kurz": "Kaiserslautern",
+    "heim": false,
+    "id": "84058",
+    "runde": "33. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   },
+   {
+    "anpfiff": "2027-05-23T15:30:00+02:00",
+    "gegner": "DSC Arminia Bielefeld",
+    "gegner_kurz": "Bielefeld",
+    "heim": true,
+    "id": "84070",
+    "runde": "34. Spieltag",
+    "wettbewerb": "2. Bundesliga"
+   }
+  ],
+  "stand": "2026-12-24T22:42:35.084308+01:00"
+ }
+}

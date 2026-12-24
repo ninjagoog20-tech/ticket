@@ -1,0 +1,155 @@
+{
+ "gegner": [
+  "1. FC Heidenheim 1846",
+  "1. FC Kaiserslautern",
+  "1. FC Magdeburg",
+  "1. FC Nürnberg",
+  "DSC Arminia Bielefeld",
+  "Dynamo Dresden",
+  "Eintracht Braunschweig",
+  "Energie Cottbus",
+  "FC St. Pauli",
+  "Hertha BSC",
+  "Holstein Kiel",
+  "Karlsruher SC",
+  "SV Darmstadt 98",
+  "SV Hemelingen",
+  "SpVgg Greuther Fürth",
+  "VfL Bochum",
+  "VfL Osnabrück",
+  "VfL Wolfsburg"
+ ],
+ "push": {
+  "auswaertsspiele": true,
+  "berechnete_termine_melden": false,
+  "gegner": {
+   "liste": [],
+   "modus": "alle"
+  },
+  "heimspiele": true,
+  "phasen": {
+   "freier_verkauf": true,
+   "heimspielbesucher": true,
+   "mitglieder": true
+  },
+  "wettbewerbe": {
+   "2. Bundesliga": true,
+   "DFB-Pokal": true
+  }
+ },
+ "stand": "2026-12-24T22:42:35.084308+01:00",
+ "termine": [
+  {
+   "anpfiff": "2027-02-05T18:30:00+01:00",
+   "gegner": "SV Darmstadt 98",
+   "gegner_kurz": "Darmstadt",
+   "heim": true,
+   "id": "83888-mitglieder",
+   "phase": "mitglieder",
+   "runde": "20. Spieltag",
+   "start": "2027-01-06T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-02-05T18:30:00+01:00",
+   "gegner": "SV Darmstadt 98",
+   "gegner_kurz": "Darmstadt",
+   "heim": true,
+   "id": "83888-freier_verkauf",
+   "phase": "freier_verkauf",
+   "runde": "20. Spieltag",
+   "start": "2027-01-08T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-01-31T13:30:00+01:00",
+   "gegner": "VfL Wolfsburg",
+   "gegner_kurz": "Wolfsburg",
+   "heim": false,
+   "id": "83869-mitglieder",
+   "phase": "mitglieder",
+   "runde": "19. Spieltag",
+   "start": "2027-01-13T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-01-31T13:30:00+01:00",
+   "gegner": "VfL Wolfsburg",
+   "gegner_kurz": "Wolfsburg",
+   "heim": false,
+   "id": "83869-freier_verkauf",
+   "phase": "freier_verkauf",
+   "runde": "19. Spieltag",
+   "start": "2027-01-15T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-02-12T18:30:00+01:00",
+   "gegner": "Karlsruher SC",
+   "gegner_kurz": "Karlsruhe",
+   "heim": false,
+   "id": "83901-mitglieder",
+   "phase": "mitglieder",
+   "runde": "21. Spieltag",
+   "start": "2027-01-20T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-02-20T20:30:00+01:00",
+   "gegner": "1. FC Nürnberg",
+   "gegner_kurz": "Nürnberg",
+   "heim": true,
+   "id": "83906-mitglieder",
+   "phase": "mitglieder",
+   "runde": "22. Spieltag",
+   "start": "2027-01-20T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-02-12T18:30:00+01:00",
+   "gegner": "Karlsruher SC",
+   "gegner_kurz": "Karlsruhe",
+   "heim": false,
+   "id": "83901-freier_verkauf",
+   "phase": "freier_verkauf",
+   "runde": "21. Spieltag",
+   "start": "2027-01-22T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  },
+  {
+   "anpfiff": "2027-02-20T20:30:00+01:00",
+   "gegner": "1. FC Nürnberg",
+   "gegner_kurz": "Nürnberg",
+   "heim": true,
+   "id": "83906-freier_verkauf",
+   "phase": "freier_verkauf",
+   "runde": "22. Spieltag",
+   "start": "2027-01-22T10:00:00+01:00",
+   "status": "berechnet",
+   "uhrzeit_bestaetigt": false,
+   "url": "https://www.hannover96.de/tickets/vorverkaufsstarts",
+   "wettbewerb": "2. Bundesliga"
+  }
+ ]
+}
