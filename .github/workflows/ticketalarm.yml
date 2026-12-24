@@ -1,0 +1,97 @@
+# Dieser Ablauf läuft kostenlos auf den Rechnern von GitHub.
+name: Ticketalarm
+
+on:
+  # Alle 10 Minuten. Bewusst nicht zur vollen Stunde, weil GitHub dann oft überlastet ist
+  # und Läufe verspätet startet oder auslässt. Erinnerungen kommen trotzdem pünktlich:
+  # Das Skript übergibt sie bis zu 12 Stunden vorher mit fester Uhrzeit an ntfy.
+  schedule:
+    - cron: "4,14,24,34,44,54 * * * *"
+  # Manuell startbar: Reiter "Actions" -> "Ticketalarm" -> "Run workflow"
+  workflow_dispatch:
+    inputs:
+      test_push:
+        description: "Testnachricht aufs iPhone senden"
+        type: boolean
+        default: true
+  # Nach dem Hochladen oder Ändern von Dateien
+  push:
+    branches: [main]
+    paths: ["config.yml", "docs/**", "scraper/**", ".github/workflows/ticketalarm.yml"]
+
+# Nie zwei Läufe gleichzeitig, sonst könnten Nachrichten doppelt kommen.
+concurrency:
+  group: ticketalarm
+  cancel-in-progress: false
+
+permissions:
+  contents: write   # termine.json und state.json speichern
+  pages: write      # Webseite veröffentlichen
+  id-token: write   # verlangt GitHub Pages zur Anmeldung
+
+jobs:
+  pruefen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    outputs:
+      webseite_neu: ${{ steps.speichern.outputs.webseite_neu }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main   # immer den neuesten Stand, auch wenn der Lauf in der Warteschlange stand
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Bibliotheken installieren
+        run: pip install --quiet -r requirements.txt
+
+      - name: Termine prüfen und Nachrichten senden
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}   # freiwillig, siehe README
+          SOFORT: ${{ github.event_name != 'schedule' && '--sofort' || '' }}
+          TEST: ${{ inputs.test_push && '--test-push' || '' }}
+        run: python scraper/main.py $SOFORT $TEST
+
+      - name: Änderungen speichern
+        id: speichern
+        if: always()   # auch nach einem Fehler, damit nichts doppelt gemeldet wird
+        run: |
+          git add state.json docs/termine.json 2>/dev/null || git add state.json 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "Nichts geändert."
+            exit 0
+          fi
+          git diff --cached --quiet -- docs || echo "webseite_neu=ja" >> "$GITHUB_OUTPUT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet -m "Termine aktualisiert"
+          for versuch in 1 2 3; do
+            git pull --quiet --rebase origin main && git push --quiet origin HEAD:main && exit 0
+            sleep 5
+          done
+          echo "::error::Änderungen konnten nicht gespeichert werden."
+          exit 1
+
+  # Commits aus einem Workflow aktualisieren GitHub Pages nicht von selbst.
+  # Deshalb veröffentlicht dieser zweite Teil die Webseite ausdrücklich.
+  webseite:
+    needs: pruefen
+    if: needs.pruefen.outputs.webseite_neu == 'ja' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v5
+        id: pages
